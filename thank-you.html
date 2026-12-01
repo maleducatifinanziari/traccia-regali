@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grazie! Il tuo Traccia Regali è in arrivo — Maleducati Finanziari</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  // In anteprima sul computer il Pixel resta spento
+  if (location.hostname !== 'localhost') {
+  fbq('init', '1484404588815255');
+  fbq('track', 'PageView');
+  fbq('track', 'Lead');
+  }
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1484404588815255&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- Fine Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --mf-navy:       #003a64;
+      --mf-blue:       #54a2d2;
+      --mf-light:      #a9cee8;
+      --mf-white:      #ffffff;
+      --mf-font-title: 'Antonio', sans-serif;
+      --mf-font-body:  'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--mf-font-body);
+      color: var(--mf-navy);
+      background: var(--mf-white);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .mf-hero {
+      flex: 1;
+      background:
+        radial-gradient(ellipse at 10% 20%, rgba(84, 162, 210, 0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 85%, rgba(84, 162, 210, 0.08) 0%, transparent 50%),
+        var(--mf-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 24px;
+      text-align: center;
+    }
+
+    .mf-hero-inner {
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .mf-checkmark {
+      width: 72px;
+      height: 72px;
+      background: rgba(84, 162, 210, 0.15);
+      border: 2px solid var(--mf-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      font-size: 32px;
+    }
+
+    .mf-hero-label {
+      font-family: var(--mf-font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mf-blue);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .mf-hero h1 {
+      font-family: var(--mf-font-title);
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 700;
+      color: var(--mf-white);
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .mf-hero h1 em {
+      font-style: normal;
+      color: var(--mf-blue);
+    }
+
+    .mf-hero-subtitle {
+      font-size: 18px;
+      color: var(--mf-light);
+      line-height: 1.65;
+      margin-bottom: 48px;
+    }
+
+    /* ============================================================
+       CARD ISTRUZIONI
+       ============================================================ */
+    .mf-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(169, 206, 232, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: left;
+      margin-bottom: 36px;
+    }
+
+    .mf-card-title {
+      font-family: var(--mf-font-title);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--mf-white);
+      margin-bottom: 20px;
+    }
+
+    .mf-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mf-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      color: var(--mf-light);
+      line-height: 1.6;
+    }
+
+    .mf-step-num {
+      min-width: 28px;
+      height: 28px;
+      background: var(--mf-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mf-font-title);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--mf-white);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mf-steps li strong { color: var(--mf-white); }
+
+    /* ============================================================
+       CTA INSTAGRAM
+       ============================================================ */
+    .mf-ig-cta {
+      background: rgba(84, 162, 210, 0.12);
+      border: 1px solid rgba(84, 162, 210, 0.3);
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .mf-ig-icon {
+      flex-shrink: 0;
+    }
+    .mf-ig-icon img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid var(--mf-blue);
+    }
+
+    .mf-ig-text p {
+      font-size: 15px;
+      color: var(--mf-light);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .mf-ig-btn {
+      display: inline-block;
+      background: var(--mf-blue);
+      color: var(--mf-white);
+      font-family: var(--mf-font-body);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+      transition: background 0.2s ease;
+    }
+
+    .mf-ig-btn:hover { background: #3d8ab8; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .mf-footer {
+      background: var(--mf-navy);
+      border-top: 1px solid rgba(169, 206, 232, 0.15);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .mf-footer p {
+      font-family: var(--mf-font-body);
+      font-size: 12px;
+      color: rgba(169, 206, 232, 0.55);
+      line-height: 2;
+    }
+    .mf-footer strong {
+      color: rgba(169, 206, 232, 0.8);
+      font-size: 13px;
+    }
+
+    @media (max-width: 560px) {
+      .mf-ig-cta { flex-direction: column; gap: 12px; }
+      .mf-card { padding: 24px 20px; }
+      .mf-hero { padding: 60px 20px; }
+    }
+
+    /* ============================================================
+       VERSIONE NATALIZIA
+       ============================================================ */
+    .mf-luci { height: 44px; background: var(--mf-navy) repeat-x center top / 240px 44px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Cpath d='M0 6Q60 30 120 6Q180 30 240 6' fill='none' stroke='%23a9cee8' stroke-width='2'/%3E%3Cellipse cx='26' cy='24' rx='6' ry='9' fill='%23c62828'/%3E%3Cellipse cx='64' cy='29' rx='6' ry='9' fill='%23f5c518'/%3E%3Cellipse cx='100' cy='22' rx='6' ry='9' fill='%2338761d'/%3E%3Cellipse cx='146' cy='24' rx='6' ry='9' fill='%2354a2d2'/%3E%3Cellipse cx='184' cy='29' rx='6' ry='9' fill='%23c62828'/%3E%3Cellipse cx='220' cy='22' rx='6' ry='9' fill='%23f5c518'/%3E%3C/svg%3E"); }
+    .mf-hero { position: relative; overflow: hidden; }
+    .mf-hero-inner { position: relative; }
+    .mf-hero h1 em, .mf-hero-label { color: #f5c518; }
+    .mf-checkmark { border-color: #c62828; background: rgba(198, 40, 40, .2); }
+    .mf-step-num { background: #990000; }
+    .mf-neve { position: absolute; inset: 0; pointer-events: none; }
+    .mf-neve span { position: absolute; top: -30px; color: rgba(169, 206, 232, .3); animation: mf-neve linear infinite; }
+    @keyframes mf-neve { to { transform: translate(40px, 1300px) rotate(300deg); } }
+    @media (prefers-reduced-motion: reduce) { .mf-neve { display: none; } }
+  </style>
+</head>
+
+<body>
+
+  <div class="mf-luci" aria-hidden="true"></div>
+  <section class="mf-hero">
+    <div class="mf-neve" aria-hidden="true"><span style="left:4%;font-size:12px;animation-duration:11s;animation-delay:-0.0s">❄</span><span style="left:41%;font-size:19px;animation-duration:16s;animation-delay:-3.7s">❄</span><span style="left:78%;font-size:12px;animation-duration:12s;animation-delay:-7.4s">❄</span><span style="left:15%;font-size:19px;animation-duration:17s;animation-delay:-11.1s">❄</span><span style="left:52%;font-size:12px;animation-duration:13s;animation-delay:-14.8s">❄</span><span style="left:89%;font-size:19px;animation-duration:18s;animation-delay:-18.5s">❄</span><span style="left:26%;font-size:12px;animation-duration:14s;animation-delay:-22.2s">❄</span><span style="left:63%;font-size:19px;animation-duration:19s;animation-delay:-25.9s">❄</span><span style="left:0%;font-size:12px;animation-duration:15s;animation-delay:-29.6s">❄</span><span style="left:37%;font-size:19px;animation-duration:11s;animation-delay:-33.3s">❄</span><span style="left:74%;font-size:12px;animation-duration:16s;animation-delay:-37.0s">❄</span><span style="left:11%;font-size:19px;animation-duration:12s;animation-delay:-40.7s">❄</span><span style="left:48%;font-size:12px;animation-duration:17s;animation-delay:-44.4s">❄</span><span style="left:85%;font-size:19px;animation-duration:13s;animation-delay:-48.1s">❄</span><span style="left:22%;font-size:12px;animation-duration:18s;animation-delay:-51.8s">❄</span><span style="left:59%;font-size:19px;animation-duration:14s;animation-delay:-55.5s">❄</span></div>
+    <div class="mf-hero-inner">
+
+      <div class="mf-checkmark" aria-hidden="true">🎁</div>
+      <span class="mf-hero-label">Iscrizione completata</span>
+      <h1>Il tuo regalo è <em>in arrivo!</em></h1>
+      <p class="mf-hero-subtitle">Tra pochi istanti riceverai una mail con il Traccia Regali.</p>
+
+      <div class="mf-card">
+        <div class="mf-card-title">Non trovi la mail?</div>
+        <ul class="mf-steps">
+          <li>
+            <span class="mf-step-num">1</span>
+            <span>Controlla la cartella <strong>Spam</strong> — a volte le mail finiscono lì per sbaglio.</span>
+          </li>
+          <li>
+            <span class="mf-step-num">2</span>
+            <span>Se usi <strong>Gmail</strong>, guarda nella scheda <strong>Promozioni</strong>.</span>
+          </li>
+          <li>
+            <span class="mf-step-num">3</span>
+            <span>Trovata? <strong>Spostala in Posta in Arrivo</strong> e aggiungi info@maleducatifinanziari.com ai tuoi contatti — così le prossime non si perdono.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mf-ig-cta">
+        <div class="mf-ig-icon"><img src="foto-dora-davide.png" alt="Dora e Davide"></div>
+        <div class="mf-ig-text">
+          <p>Continua a seguirci su Instagram. Trovi tanti contenuti pratici su come gestire i soldi nella vita di tutti i giorni.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="mf-footer">
+    <p>
+      <strong>Maleducati Finanziari</strong><br>
+      Partita IVA: 13069380015 &mdash; Via Cardinale Maurilio Fossati 20, 10141 Torino (TO)
+    </p>
+  </footer>
+
+</body>
+</html>

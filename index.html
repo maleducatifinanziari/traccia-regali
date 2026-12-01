@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traccia Regali di Natale — Maleducati Finanziari</title>
+  <meta name="description" content="Il Traccia Regali è il nostro regalo di Natale per chi ci segue. Decidi quanto spendere, organizza i regali e goditi le feste senza ansia per i soldi.">
+  <meta property="og:title" content="Risparmia sui regali di Natale senza rinunciare a farli">
+  <meta property="og:description" content="Scarica il Traccia Regali: il nostro regalo di Natale per chi ci segue.">
+  <meta property="og:type" content="website">
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  // In anteprima sul computer il Pixel resta spento
+  if (location.hostname !== 'localhost') {
+  fbq('init', '1484404588815255');
+  fbq('track', 'PageView');
+  }
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1484404588815255&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- Fine Meta Pixel Code -->
+
+  <!-- Google Fonts: Antonio + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- MailerLite fonts -->
+  <style type="text/css">@import url("https://assets.mlcdn.com/fonts.css?version=1795166");</style>
+
+  <style>
+    /* ============================================================
+       RESET + BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --mf-navy:       #003a64;
+      --mf-blue:       #54a2d2;
+      --mf-light:      #a9cee8;
+      --mf-white:      #ffffff;
+      --mf-yellow:     #f5c518;
+      --mf-font-title: 'Antonio', sans-serif;
+      --mf-font-body:  'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--mf-font-body);
+      color: var(--mf-navy);
+      background: var(--mf-white);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ============================================================
+       HERO — occupa quasi tutto lo schermo
+       ============================================================ */
+    .mf-hero {
+      flex: 1;
+      background: var(--mf-white);
+      display: flex;
+      align-items: flex-start;
+      padding: 36px 24px 48px;
+    }
+
+    .mf-hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Colonna sinistra — copy */
+    .mf-hero-copy {}
+
+    .mf-hero-label {
+      font-family: var(--mf-font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--mf-navy);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .mf-hero h1 {
+      font-family: var(--mf-font-title);
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 700;
+      color: var(--mf-navy);
+      line-height: 1.06;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .mf-hero h1 em {
+      font-style: normal;
+      color: var(--mf-navy);
+    }
+
+    .mf-hero-subtitle {
+      font-family: var(--mf-font-body);
+      font-size: 19px;
+      color: var(--mf-navy);
+      line-height: 1.65;
+      margin-bottom: 8px;
+      max-width: 480px;
+    }
+
+    .mf-hero-detail {
+      font-family: var(--mf-font-body);
+      font-size: 16px;
+      color: var(--mf-navy);
+      line-height: 1.65;
+      max-width: 440px;
+      margin-bottom: 20px;
+    }
+
+    /* Bullet benefit */
+    .mf-benefit-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mf-benefit-list li {
+      font-family: var(--mf-font-body);
+      font-size: 15px;
+      color: var(--mf-navy);
+      padding-left: 24px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .mf-benefit-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--mf-navy);
+      font-weight: 700;
+    }
+
+    .mf-benefit-label {
+      font-family: var(--mf-font-body);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mf-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    /* ============================================================
+       TESTIMONIANZE
+       ============================================================ */
+    .mf-testimonianze {
+      background: var(--mf-white);
+      padding: 72px 24px;
+    }
+    .mf-testimonianze-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .mf-testimonianze h2 {
+      font-family: var(--mf-font-title);
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 700;
+      color: var(--mf-navy);
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .mf-testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .mf-testi-card {
+      background: var(--mf-white);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 16px rgba(0, 58, 100, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mf-testi-stars {
+      color: #f5a623;
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+    .mf-testi-text {
+      font-family: var(--mf-font-body);
+      font-size: 14px;
+      color: #334e68;
+      line-height: 1.75;
+      flex: 1;
+      font-style: italic;
+    }
+    .mf-testi-name {
+      font-family: var(--mf-font-body);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--mf-navy);
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 58, 100, 0.08);
+    }
+
+    @media (max-width: 768px) {
+      .mf-testi-grid { grid-template-columns: 1fr; }
+      .mf-testimonianze { padding: 56px 24px; }
+    }
+
+    /* ============================================================
+       COLONNA DESTRA — CARD FORM
+       ============================================================ */
+    .mf-form-card {
+      background: var(--mf-navy);
+      border-radius: 20px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.15);
+    }
+
+    .mf-form-card-title {
+      font-family: var(--mf-font-title);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--mf-white);
+      line-height: 1.15;
+      margin-bottom: 8px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .mf-form-card-sub {
+      font-family: var(--mf-font-body);
+      font-size: 14px;
+      color: var(--mf-white);
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       OVERRIDE STILI MAILERLITE per integrazione nel brand
+       ============================================================ */
+    #mlb2-33708289.ml-form-embedContainer {
+      box-sizing: border-box;
+      display: block;
+      width: 100% !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper {
+      background-color: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      display: block !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper.embedDefault,
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper.embedPopup,
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper.embedForm {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody {
+      padding: 0 !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent {
+      display: none; /* nascondi il titolo interno di MailerLite — usiamo il nostro */
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input {
+      background-color: #ffffff !important;
+      color: var(--mf-navy) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      border-radius: 8px !important;
+      border-width: 1px !important;
+      font-family: var(--mf-font-body) !important;
+      font-size: 15px !important;
+      padding: 14px 16px !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::placeholder {
+      color: #a0b4c4 !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
+      background-color: var(--mf-yellow) !important;
+      color: var(--mf-navy) !important;
+      border-radius: 8px !important;
+      font-family: var(--mf-font-body) !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      padding: 16px !important;
+      letter-spacing: 0.5px;
+      transition: background 0.3s ease, transform 0.3s ease !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button:hover {
+      background-color: #e0b210 !important;
+      transform: scale(1.02);
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description,
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description p {
+      color: rgba(255, 255, 255, 0.6) !important;
+      font-family: var(--mf-font-body) !important;
+      font-size: 11px !important;
+      line-height: 1.55 !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description p a {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody {
+      padding: 20px 0 !important;
+      text-align: center;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4 {
+      font-family: var(--mf-font-title) !important;
+      font-size: 28px !important;
+      color: var(--mf-navy) !important;
+      margin-bottom: 8px !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p {
+      font-family: var(--mf-font-body) !important;
+      color: #5a7a90 !important;
+      font-size: 15px !important;
+    }
+
+    /* Label campi */
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-block-form .ml-field-group label {
+      font-family: var(--mf-font-body) !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      color: var(--mf-navy) !important;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       CHI SIAMO
+       ============================================================ */
+    .mf-chisiamo {
+      background: var(--mf-navy);
+      padding: 72px 24px;
+    }
+    .mf-chisiamo-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 64px;
+      align-items: center;
+    }
+    .mf-chisiamo-copy h2 {
+      font-family: var(--mf-font-title);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 700;
+      color: var(--mf-yellow);
+      margin-bottom: 24px;
+    }
+    .mf-chisiamo-copy p {
+      font-family: var(--mf-font-body);
+      font-size: 16px;
+      color: var(--mf-white);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .mf-chisiamo-copy p:last-of-type { margin-bottom: 24px; }
+    .mf-chisiamo-copy em { font-style: italic; }
+    .mf-chisiamo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mf-yellow);
+      color: var(--mf-navy);
+      font-family: var(--mf-font-body);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 100px;
+    }
+    .mf-chisiamo-foto img {
+      width: 100%;
+      border-radius: 20px;
+      display: block;
+      box-shadow: 0 12px 40px rgba(0, 58, 100, 0.15);
+    }
+    @media (max-width: 860px) {
+      .mf-chisiamo-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .mf-chisiamo-foto { max-width: 400px; margin: 0 auto; width: 100%; }
+      .mf-chisiamo { padding: 56px 24px; }
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .mf-footer {
+      background: var(--mf-navy);
+      border-top: 1px solid rgba(169, 206, 232, 0.15);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .mf-footer p {
+      font-family: var(--mf-font-body);
+      font-size: 12px;
+      color: rgba(169, 206, 232, 0.55);
+      line-height: 2;
+    }
+    .mf-footer strong {
+      color: rgba(169, 206, 232, 0.8);
+      font-size: 13px;
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE
+       ============================================================ */
+    @media (max-width: 860px) {
+      .mf-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .mf-hero {
+        padding: 28px 24px 40px;
+      }
+      .mf-hero h1 { font-size: 38px; }
+      .mf-hero-subtitle { font-size: 17px; }
+      .mf-form-card {
+        padding: 32px 24px;
+        max-width: 480px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mf-hero h1 { font-size: 32px; }
+      .mf-hero-subtitle { font-size: 16px; }
+      .mf-form-card { padding: 28px 20px; }
+    }
+  </style>
+  <style>
+    /* ============================================================
+       VERSIONE NATALIZIA
+       ============================================================ */
+    :root { --mf-rosso: #990000; --mf-rosso-vivo: #c62828; --mf-verde: #38761d; }
+
+    /* Filo di luci in alto */
+    .mf-luci { height: 44px; position: relative; z-index: 3; background: var(--mf-white) repeat-x center top / 240px 44px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Cpath d='M0 6Q60 30 120 6Q180 30 240 6' fill='none' stroke='%23003a64' stroke-width='2'/%3E%3Cellipse cx='26' cy='24' rx='6' ry='9' fill='%23c62828'/%3E%3Cellipse cx='64' cy='29' rx='6' ry='9' fill='%23f5c518'/%3E%3Cellipse cx='100' cy='22' rx='6' ry='9' fill='%2338761d'/%3E%3Cellipse cx='146' cy='24' rx='6' ry='9' fill='%2354a2d2'/%3E%3Cellipse cx='184' cy='29' rx='6' ry='9' fill='%23c62828'/%3E%3Cellipse cx='220' cy='22' rx='6' ry='9' fill='%23f5c518'/%3E%3C/svg%3E"); }
+
+    /* Neve */
+    .mf-hero, .mf-esclusiva { position: relative; overflow: hidden; }
+    .mf-neve { position: absolute; inset: 0; pointer-events: none; }
+    .mf-neve span { position: absolute; top: -30px; color: var(--mf-light); animation: mf-neve linear infinite; }
+    @keyframes mf-neve { to { transform: translate(40px, 1300px) rotate(300deg); } }
+    @media (prefers-reduced-motion: reduce) { .mf-neve { display: none; } }
+
+    /* Hero */
+    .mf-hero { padding-top: 20px; }
+    .mf-hero-inner { position: relative; max-width: 1160px; grid-template-columns: minmax(0, 1fr) 400px; }
+    .mf-hero-copy { min-width: 0; }
+    .mf-hero h1 { font-size: clamp(34px, 4.2vw, 54px); margin-bottom: 14px; }
+    .mf-hero h1 em { color: var(--mf-rosso); display: block; }
+    .mf-vantaggi h2, .mf-esclusiva p { text-wrap: balance; }
+    .mf-form-card .ml-form-fieldRow input { width: 100% !important; }
+    .mf-hero-subtitle { max-width: 600px; line-height: 1.5; margin-bottom: 20px; }
+    .mf-nastro {
+      display: inline-block; background: var(--mf-rosso); color: var(--mf-white);
+      font-size: 14px; font-weight: 600; padding: 8px 28px 8px 16px; margin-bottom: 16px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+    }
+
+    /* Scena: foglio in alto, Dora e Davide sotto che lo indicano */
+    .mf-scena { position: relative; width: 100%; max-width: 700px; aspect-ratio: 700 / 474; }
+    .mf-foglio {
+      position: absolute; top: 0; left: 6%; width: 88%; background: #fff;
+      border: 5px solid var(--mf-navy); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 58, 100, 0.18);
+    }
+    .mf-foglio img { width: 100%; height: auto; }
+    .mf-davide { position: absolute; bottom: 0; left: -1%; width: 31%; height: auto; }
+    .mf-dora { position: absolute; bottom: 0; right: -1%; width: 26%; height: auto; }
+    .mf-pacchi { position: absolute; bottom: 0; left: 37%; width: 28%; }
+
+    /* Card del form come pacco regalo */
+    .mf-form-card { position: relative; margin-top: 46px; border-top: 8px solid var(--mf-rosso-vivo); scroll-margin-top: 60px; }
+    .mf-fiocco { position: absolute; top: -50px; left: 50%; width: 120px; transform: translateX(-50%); }
+    .mf-form-card .label-description p { text-align: left; }
+
+    /* Vantaggi */
+    .mf-vantaggi { background: #eef6fb; padding: 72px 24px; }
+    .mf-vantaggi-inner { max-width: 1040px; margin: 0 auto; }
+    .mf-vantaggi h2, .mf-esclusiva h2 {
+      font-family: var(--mf-font-title); font-size: clamp(28px, 3.5vw, 44px);
+      text-align: center; margin-bottom: 16px; line-height: 1.15;
+    }
+    .mf-vantaggi-intro { max-width: 620px; margin: 0 auto 40px; text-align: center; font-size: 18px; line-height: 1.6; }
+    .mf-vantaggi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .mf-vantaggio { background: var(--mf-white); border-radius: 16px; padding: 28px 24px; border-top: 5px solid var(--mf-rosso); }
+    .mf-vantaggio:nth-child(2) { border-top-color: var(--mf-verde); }
+    .mf-vantaggio svg { width: 40px; fill: none; stroke: var(--mf-rosso); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; margin-bottom: 12px; }
+    .mf-vantaggio:nth-child(2) svg { stroke: var(--mf-verde); }
+    .mf-vantaggio h3 { font-family: var(--mf-font-title); font-size: 23px; margin-bottom: 8px; }
+    .mf-vantaggio p { font-size: 16px; line-height: 1.6; }
+
+    /* Esclusività */
+    .mf-esclusiva { background: var(--mf-rosso); color: var(--mf-white); padding: 72px 24px; text-align: center; }
+    .mf-esclusiva .mf-neve span { color: rgba(255, 255, 255, 0.28); }
+    .mf-esclusiva-inner { position: relative; max-width: 620px; margin: 0 auto; }
+    .mf-esclusiva p { font-size: 18px; line-height: 1.65; margin-bottom: 12px; }
+    .mf-cta {
+      display: inline-block; margin-top: 18px; background: var(--mf-yellow); color: var(--mf-navy);
+      font-weight: 700; font-size: 17px; padding: 16px 36px; border-radius: 8px; transition: background .3s ease, transform .3s ease;
+    }
+    .mf-cta:hover { background: #e0b210; transform: scale(1.02); }
+
+    @media (max-width: 1000px) { .mf-hero-inner { grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; } }
+    @media (max-width: 860px) {
+      .mf-hero-inner { grid-template-columns: minmax(0, 1fr); }
+      .mf-scena { margin: 0 auto; aspect-ratio: 700 / 510; }
+      .mf-foglio { left: 0; width: 100%; border-width: 3px; }
+      .mf-hero h1 { font-size: 32px; }
+      .mf-form-card { margin: 40px auto 0; }
+    }
+    @media (max-width: 768px) { .mf-vantaggi-grid { grid-template-columns: 1fr; } .mf-vantaggi, .mf-esclusiva { padding: 56px 24px; } }
+  </style>
+  <!-- Iubenda Cookie Solution -->
+  <script type="text/javascript">
+    var _iub = _iub || [];
+    _iub.csConfiguration = {
+      "siteId": 3720615,
+      "cookiePolicyId": 77626781,
+      "banner": {
+        "backgroundColor": "#ffffff",
+        "textColor": "#003a64",
+        "acceptButtonColor": "#54a2d2",
+        "acceptButtonCaptionColor": "#ffffff",
+        "customizeButtonColor": "#ffffff",
+        "customizeButtonCaptionColor": "#003a64",
+        "customizeButtonBorder": "1px solid #003a64"
+      }
+    };
+    _iub.csLangConfiguration = {"it":{"cookiePolicyId":77626781}};
+  </script>
+  <script type="text/javascript" src="https://cs.iubenda.com/autoblocking/3720615.js"></script>
+  <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HERO + FORM
+       ============================================================ -->
+  <div class="mf-luci" aria-hidden="true"></div>
+  <section class="mf-hero">
+    <div class="mf-neve" aria-hidden="true"><span style="left:4%;font-size:12px;animation-duration:11s;animation-delay:-0.0s">❄</span><span style="left:41%;font-size:19px;animation-duration:16s;animation-delay:-3.7s">❄</span><span style="left:78%;font-size:12px;animation-duration:12s;animation-delay:-7.4s">❄</span><span style="left:15%;font-size:19px;animation-duration:17s;animation-delay:-11.1s">❄</span><span style="left:52%;font-size:12px;animation-duration:13s;animation-delay:-14.8s">❄</span><span style="left:89%;font-size:19px;animation-duration:18s;animation-delay:-18.5s">❄</span><span style="left:26%;font-size:12px;animation-duration:14s;animation-delay:-22.2s">❄</span><span style="left:63%;font-size:19px;animation-duration:19s;animation-delay:-25.9s">❄</span><span style="left:0%;font-size:12px;animation-duration:15s;animation-delay:-29.6s">❄</span><span style="left:37%;font-size:19px;animation-duration:11s;animation-delay:-33.3s">❄</span><span style="left:74%;font-size:12px;animation-duration:16s;animation-delay:-37.0s">❄</span><span style="left:11%;font-size:19px;animation-duration:12s;animation-delay:-40.7s">❄</span><span style="left:48%;font-size:12px;animation-duration:17s;animation-delay:-44.4s">❄</span><span style="left:85%;font-size:19px;animation-duration:13s;animation-delay:-48.1s">❄</span><span style="left:22%;font-size:12px;animation-duration:18s;animation-delay:-51.8s">❄</span><span style="left:59%;font-size:19px;animation-duration:14s;animation-delay:-55.5s">❄</span></div>
+    <div class="mf-hero-inner">
+
+      <!-- Copy -->
+      <div class="mf-hero-copy">
+        <span class="mf-nastro">Un regalo solo per chi ci segue</span>
+        <h1>Risparmia sui regali di Natale <em>senza rinunciare a farli</em></h1>
+        <p class="mf-hero-subtitle">Con il Traccia Regali decidi prima quanto spendere e ti godi le feste senza ansia per i soldi.</p>
+
+        <!-- Dora e Davide che indicano il Traccia Regali -->
+        <div class="mf-scena">
+          <div class="mf-foglio"><img src="traccia-regali.webp" width="1340" height="594" alt="Il Traccia Regali: budget totale, totale speso, giorni a Natale e lista dei regali"></div>
+          <svg class="mf-pacchi" viewBox="0 0 300 250" aria-hidden="true">
+            <!-- Albero -->
+            <rect x="138" y="212" width="24" height="30" fill="#5b3716"/>
+            <path d="M150 112 222 216H78Z" fill="#2f6418"/><path d="M150 72 208 160H92Z" fill="#38761d"/><path d="M150 34 192 106h-84Z" fill="#4a8f2a"/>
+            <path d="m150 10 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#f5c518"/>
+            <g fill="#c62828"><circle cx="135" cy="96" r="6"/><circle cx="172" cy="142" r="7"/><circle cx="112" cy="190" r="7"/></g>
+            <g fill="#f5c518"><circle cx="160" cy="82" r="5"/><circle cx="122" cy="144" r="6"/><circle cx="184" cy="194" r="7"/></g>
+            <g fill="#a9cee8"><circle cx="148" cy="122" r="5"/><circle cx="150" cy="178" r="6"/></g>
+            <!-- Pacchi -->
+            <g><rect x="28" y="178" width="84" height="66" rx="4" fill="#990000"/><rect x="22" y="164" width="96" height="20" rx="4" fill="#c62828"/><rect x="62" y="164" width="16" height="80" fill="#f5c518"/><path d="M70 164C54 138 34 142 40 154s20 12 30 10ZM70 164c16-26 36-22 30-10s-20 12-30 10Z" fill="#f5c518"/></g>
+            <g><rect x="178" y="188" width="96" height="56" rx="4" fill="#003a64"/><rect x="172" y="174" width="108" height="18" rx="4" fill="#0d4f82"/><rect x="218" y="174" width="16" height="70" fill="#a9cee8"/><path d="M226 174c-16-26-36-22-30-10s20 12 30 10ZM226 174c16-26 36-22 30-10s-20 12-30 10Z" fill="#a9cee8"/></g>
+            <g><rect x="118" y="206" width="54" height="38" rx="3" fill="#54a2d2"/><rect x="139" y="206" width="12" height="38" fill="#fff"/><path d="M145 206c-12-18-26-14-22-6s14 8 22 6ZM145 206c12-18 26-14 22-6s-14 8-22 6Z" fill="#fff"/></g>
+          </svg>
+          <img class="mf-davide" src="davide.webp" width="515" height="578" alt="Davide indica il Traccia Regali">
+          <img class="mf-dora" src="dora.webp" width="440" height="613" alt="Dora indica il Traccia Regali">
+        </div>
+      </div>
+
+      <!-- Card Form -->
+      <div class="mf-form-card" id="form">
+        <!-- Fiocco: la card del form è il pacco regalo -->
+        <svg class="mf-fiocco" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 40C40 4 8 2 8 22s30 24 52 18Z" fill="#c62828"/><path d="M60 40C80 4 112 2 112 22S82 46 60 40Z" fill="#c62828"/><path d="M56 42 34 68l14-3 4 5 14-26ZM64 42l22 26-14-3-4 5-14-26Z" fill="#990000"/><path d="M60 40C46 20 26 14 22 22s18 18 38 18ZM60 40c14-20 34-26 38-18s-18 18-38 18Z" fill="#990000"/><rect x="50" y="30" width="20" height="18" rx="6" fill="#c62828"/></svg>
+        <div class="mf-form-card-title">Scarica il Traccia Regali</div>
+        <p class="mf-form-card-sub">È il nostro regalo di Natale per te</p>
+
+        <!-- FORM MAILERLITE -->
+        <div id="mlb2-33708289" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-33708289">
+          <div class="ml-form-align-center">
+            <div class="ml-form-embedWrapper embedForm">
+
+              <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+                <div class="ml-form-embedContent" style="">
+                  <h4></h4>
+                  <p><br></p>
+                </div>
+
+                <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/944524/forms/171851588144465849/subscribe" data-code="" method="post" target="_blank">
+                  <div class="ml-form-formContent">
+                    <div class="ml-form-fieldRow">
+                      <div class="ml-field-group ml-field-name ml-validate-required">
+                        <input aria-label="name" aria-required="true" type="text" class="form-control" data-inputmask="" name="fields[name]" placeholder="Il Tuo Nome" autocomplete="given-name">
+                      </div>
+                    </div>
+                    <div class="ml-form-fieldRow ml-last-item">
+                      <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                        <input aria-label="email" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="La Tua Migliore Email" autocomplete="email">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ml-form-checkboxRow ml-validate-required">
+                    <label class="checkbox">
+                      <input type="checkbox">
+                      <div class="label-description">
+                        <p>Ho letto e accetto la normativa sulla <span><a href="https://www.iubenda.com/privacy-policy/77626781" target="_blank">Privacy Policy</a>&nbsp;per ricevere il Traccia Regali e altri contenuti</span>, anche&nbsp;in collaborazione con partner selezionati.</p>
+                      </div>
+                    </label>
+                  </div>
+
+                  <input type="hidden" name="ml-submit" value="1">
+
+                  <div class="ml-form-embedSubmit">
+                    <button type="submit" class="primary">VOGLIO IL TRACCIA REGALI</button>
+                    <button disabled="disabled" style="display: none;" type="button" class="loading">
+                      <div class="ml-form-embedSubmitLoad"></div>
+                      <span class="sr-only">Caricamento...</span>
+                    </button>
+                  </div>
+
+                  <input type="hidden" name="anticsrf" value="true">
+                </form>
+              </div>
+
+              <div class="ml-form-successBody row-success" style="display: none">
+                <div class="ml-form-successContent">
+                  <h4>Ti diamo il benvenuto nel club!</h4>
+                  <p>A breve riceverai la mail con il Traccia Regali</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <!-- / FORM MAILERLITE -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VANTAGGI
+       ============================================================ -->
+  <section class="mf-vantaggi">
+    <div class="mf-vantaggi-inner">
+      <h2>Un pensierino qui, un regalo lì&hellip;</h2>
+      <p class="mf-vantaggi-intro">Presi uno alla volta sembrano pochi soldi, ma il totale lo scopri solo quando è troppo tardi. <strong>Con il Traccia Regali lo sai prima.</strong></p>
+      <div class="mf-vantaggi-grid">
+        <div class="mf-vantaggio">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12h40v26H4zM4 20h40M32 28h6"/></svg>
+          <h3>Hai sempre il controllo su quanto stai spendendo</h3>
+          <p>Stabilisci quanto spendere in totale e a colpo d’occhio vedi subito quanto hai speso e quanto ti resta.</p>
+        </div>
+        <div class="mf-vantaggio">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h24v36H12zM18 16h12M18 24h12M18 32h7"/></svg>
+          <h3>Non dimentichi nessuno</h3>
+          <p>Persone, idee per regali e negozi dove comprarli, tutto in un unico posto. Niente foglietti. Niente note perse nel telefono.</p>
+        </div>
+        <div class="mf-vantaggio">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36v30H6zM6 20h36M15 6v10M33 6v10M17 31l5 5 9-9"/></svg>
+          <h3>A gennaio non ti trovi con il conto in rosso</h3>
+          <p>Hai deciso prima cosa comprare e quanto spendere per ogni persona. Così i regali non ti rovinano l’inizio dell’anno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ESCLUSIVITÀ
+       ============================================================ -->
+  <section class="mf-esclusiva">
+    <div class="mf-neve" aria-hidden="true"><span style="left:4%;font-size:12px;animation-duration:11s;animation-delay:-0.0s">❄</span><span style="left:41%;font-size:19px;animation-duration:16s;animation-delay:-3.7s">❄</span><span style="left:78%;font-size:12px;animation-duration:12s;animation-delay:-7.4s">❄</span><span style="left:15%;font-size:19px;animation-duration:17s;animation-delay:-11.1s">❄</span><span style="left:52%;font-size:12px;animation-duration:13s;animation-delay:-14.8s">❄</span><span style="left:89%;font-size:19px;animation-duration:18s;animation-delay:-18.5s">❄</span><span style="left:26%;font-size:12px;animation-duration:14s;animation-delay:-22.2s">❄</span><span style="left:63%;font-size:19px;animation-duration:19s;animation-delay:-25.9s">❄</span><span style="left:0%;font-size:12px;animation-duration:15s;animation-delay:-29.6s">❄</span><span style="left:37%;font-size:19px;animation-duration:11s;animation-delay:-33.3s">❄</span><span style="left:74%;font-size:12px;animation-duration:16s;animation-delay:-37.0s">❄</span><span style="left:11%;font-size:19px;animation-duration:12s;animation-delay:-40.7s">❄</span><span style="left:48%;font-size:12px;animation-duration:17s;animation-delay:-44.4s">❄</span><span style="left:85%;font-size:19px;animation-duration:13s;animation-delay:-48.1s">❄</span><span style="left:22%;font-size:12px;animation-duration:18s;animation-delay:-51.8s">❄</span><span style="left:59%;font-size:19px;animation-duration:14s;animation-delay:-55.5s">❄</span></div>
+    <div class="mf-esclusiva-inner">
+      <h2>Il nostro regalo per te</h2>
+      <p>Il Traccia Regali non è una delle guide che trovi da noi tutto l’anno: lo abbiamo creato per Natale e lo regaliamo <strong>solo in questo periodo a chi ci segue.</strong></p>
+      <p>È il nostro modo per ringraziarti di essere qui con noi.</p>
+      <a class="mf-cta" href="#form">Scarta il tuo regalo</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIANZE
+       ============================================================ -->
+  <section class="mf-testimonianze">
+    <div class="mf-testimonianze-inner">
+      <h2>Cosa dice chi ha già iniziato il cambiamento</h2>
+      <div class="mf-testi-grid">
+
+        <div class="mf-testi-card">
+          <div class="mf-testi-name">Bianca</div>
+          <div class="mf-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="mf-testi-text">Vi ringrazio infinitamente per i vostri preziosi suggerimenti. Grazie a voi negli ultimi mesi ho risparmiato più di quanto pensassi di poter fare. Adesso sto costruendo il mio fondo di emergenza. Non avrei mai pensato di potercela fare. Il merito è soprattutto vostro!</p>
+        </div>
+
+        <div class="mf-testi-card">
+          <div class="mf-testi-name">Antonio</div>
+          <div class="mf-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="mf-testi-text">Erano anni che cercavo un metodo valido per gestire le entrate e le spese. Avevo provato a mettere i soldi nelle buste, ma non mi fidavo a tenere tutto in casa, poi carta e penna, poi tante app per tracciare le spese, ma alla fine mi perdevo sempre qualcosa. Adesso finalmente i conti tornano e riesco a risparmiare. Grazie davvero per il vostro aiuto.</p>
+        </div>
+
+        <div class="mf-testi-card">
+          <div class="mf-testi-name">Giulia C.</div>
+          <div class="mf-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="mf-testi-text">Oggi finalmente ho finito di pagare il viaggio per il Giappone, siamo pronti a partire e contestualmente alla nostra partenza rifaremo il nostro bagno. I due desideri che avevamo l'anno scorso prima di iniziare questo percorso sono adesso realtà. Sono davvero felice di avervi incontrato. Grazie ancora!</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CHI SIAMO
+       ============================================================ -->
+  <section class="mf-chisiamo">
+    <div class="mf-chisiamo-inner">
+      <div class="mf-chisiamo-copy">
+        <h2>Chi siamo</h2>
+        <p>Siamo Dora e Davide, educatori finanziari AIEF e autori del libro <em>"Maleducati Finanziari"</em>.</p>
+        <img src="foto-libro.jpg" alt="Libro Maleducati Finanziari" style="width:140px;border-radius:8px;margin:16px auto;display:block;">
+        <p>Dieci anni fa eravamo dei veri maleducati finanziari e non avevamo un metodo per gestire i nostri soldi.</p>
+        <p>Abbiamo studiato, sperimentato, sbagliato. E alla fine costruito un sistema che funziona davvero nella vita reale.</p>
+        <p>Poi abbiamo deciso di diventare educatori finanziari per insegnare questo sistema a chi ne aveva bisogno, perché purtroppo in Italia nessuno insegna educazione finanziaria davvero.</p>
+        <p>Il Traccia Regali è un primo passo per vivere il Natale con più serenità e senza il pensiero dei soldi.</p>
+        <div class="mf-chisiamo-badge">&#9734; Educatori Finanziari Certificati AIEF</div>
+      </div>
+      <div class="mf-chisiamo-foto">
+        <img src="foto-dora-davide.png" alt="Dora e Davide — Maleducati Finanziari">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="mf-footer">
+    <p>
+      <strong>Maleducati Finanziari</strong><br>
+      Partita IVA: 13069380015 &mdash; Via Cardinale Maurilio Fossati 20, 10141 Torino (TO)
+    </p>
+  </footer>
+
+  <!-- ============================================================
+       MAILERLITE CSS + JS
+       ============================================================ -->
+  <style type="text/css">
+    .ml-form-embedSubmitLoad {
+      display: inline-block; width: 20px; height: 20px;
+    }
+    .ml-form-embedSubmitLoad:after {
+      content: " "; display: block; width: 11px; height: 11px;
+      margin: 1px; border-radius: 50%;
+      border: 4px solid #fff;
+      border-color: #ffffff #ffffff #ffffff transparent;
+      animation: ml-form-embedSubmitLoad 1.2s linear infinite;
+    }
+    @keyframes ml-form-embedSubmitLoad {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); border: 0;
+    }
+    .ml-error input, .ml-error textarea, .ml-error select {
+      border-color: red !important;
+    }
+    .ml-error .label-description,
+    .ml-error .label-description p,
+    .ml-error label:first-child {
+      color: #ff0000 !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow {
+      margin: 0 0 12px 0; width: 100%;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow.ml-last-item {
+      margin: 0;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent {
+      margin: 0 0 16px 0; width: 100%;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow {
+      margin: 12px 0 16px 0; width: 100%; float: left;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit {
+      margin: 0; float: left; width: 100%;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
+      width: 100% !important;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody form {
+      margin: 0; width: 100%;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 8px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      cursor: pointer;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow input[type="checkbox"] {
+      position: static !important;
+      opacity: 1 !important;
+      z-index: auto !important;
+      margin: 3px 0 0 0 !important;
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 16px !important;
+      flex-shrink: 0 !important;
+      accent-color: #003a64;
+      cursor: pointer;
+    }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before,
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::after {
+      display: none !important;
+    }
+    .ml-form-align-center { text-align: center; }
+    #mlb2-33708289.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody {
+      padding: 24px 0 8px !important;
+    }
+  </style>
+
+  <script>
+    function ml_webform_success_33708289() {
+      window.location.href = 'thank-you.html';
+    }
+  </script>
+  <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
+  <script>
+    fetch("https://assets.mailerlite.com/jsonp/944524/forms/171851588144465849/takel")
+  </script>
+
+</body>
+</html>
