@@ -852,6 +852,11 @@
   </style>
 
   <script>
+    // Ricorda l'email (solo in questa scheda del browser) per la domanda nella pagina di ringraziamento
+    document.querySelector('.ml-subscribe-form-33708289 form').addEventListener('submit', function () {
+      try { sessionStorage.setItem('mfEmail', this.querySelector('input[type="email"]').value.trim()); } catch (e) {}
+    }, true);
+
     function ml_webform_success_33708289() {
       window.location.href = 'thank-you.html';
     }

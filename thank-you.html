@@ -262,6 +262,46 @@
     .mf-neve span { position: absolute; top: -30px; color: rgba(169, 206, 232, .3); animation: mf-neve linear infinite; }
     @keyframes mf-neve { to { transform: translate(40px, 1300px) rotate(300deg); } }
     @media (prefers-reduced-motion: reduce) { .mf-neve { display: none; } }
+
+    /* ============================================================
+       DOMANDA MASTERCLASS
+       ============================================================ */
+    .mf-hero { padding-top: 48px; }
+    .mf-checkmark { margin-bottom: 20px; }
+    .mf-hero-subtitle { margin-bottom: 36px; }
+    .mf-hero .mf-card { margin-bottom: 0; }
+    .mf-domanda {
+      background: var(--mf-white); color: var(--mf-navy); border-radius: 20px; border-top: 8px solid #c62828;
+      padding: 36px 32px; margin-bottom: 28px; box-shadow: 0 24px 64px rgba(0, 0, 0, .25);
+    }
+    .mf-domanda[hidden], .mf-domanda [hidden] { display: none; }
+    .mf-domanda h2 { font-family: var(--mf-font-title); font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin-bottom: 16px; text-wrap: balance; }
+    .mf-domanda h3 { font-family: var(--mf-font-title); font-size: 24px; color: #990000; margin: 24px 0 14px; }
+    .mf-domanda h3, .mf-domanda p { text-wrap: balance; }
+    .mf-domanda p { font-size: 17px; line-height: 1.6; margin-bottom: 10px; }
+    .mf-risposte { display: grid; gap: 10px; }
+    .mf-risposte button {
+      font: 500 16px/1.4 var(--mf-font-body); color: var(--mf-navy); text-align: left; cursor: pointer;
+      background: #eef6fb; border: 2px solid var(--mf-light); border-radius: 12px; padding: 15px 18px; transition: background .2s, border-color .2s;
+    }
+    .mf-risposte button:hover { background: #dcedf8; border-color: var(--mf-blue); }
+    .mf-risposte button:focus-visible { outline: 3px solid #f5c518; outline-offset: 2px; }
+    .mf-risposte button[aria-pressed="true"] { background: var(--mf-navy); border-color: var(--mf-navy); color: var(--mf-white); }
+    .mf-risposte button:disabled { cursor: default; opacity: .75; }
+    .mf-email { display: grid; gap: 10px; margin-top: 18px; text-align: left; }
+    .mf-email label { font-weight: 600; font-size: 16px; }
+    .mf-email input[type="email"] { font: 16px var(--mf-font-body); color: var(--mf-navy); padding: 14px 16px; border: 1px solid #7fa6c2; border-radius: 8px; }
+    .mf-email .mf-consenso { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: 13px; line-height: 1.5; cursor: pointer; }
+    .mf-consenso input { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; accent-color: #003a64; }
+    .mf-consenso a { text-decoration: underline; }
+    .mf-email button { font: 700 16px var(--mf-font-body); color: var(--mf-navy); background: #f5c518; border: 0; border-radius: 8px; padding: 16px; cursor: pointer; }
+    .mf-domanda .mf-errore { color: #b00020; font-weight: 600; margin: 14px 0 0; }
+    .mf-domanda .mf-invito { margin: 18px 0 0; }
+    .mf-domanda .mf-nota { font-size: 13px; color: #45627a; margin: 8px 0 0; }
+    .mf-domanda .mf-nota a { text-decoration: underline; }
+    .mf-fatto { outline: none; }
+    .mf-domanda .mf-fatto h3 { color: #2f6418; font-size: 30px; margin-bottom: 8px; }
+    @media (max-width: 560px) { .mf-domanda { padding: 28px 20px; } .mf-hero { padding-top: 36px; } }
   </style>
 </head>
 
@@ -277,8 +317,40 @@
       <h1>Il tuo regalo è <em>in arrivo!</em></h1>
       <p class="mf-hero-subtitle">Tra pochi istanti riceverai una mail con il Traccia Regali.</p>
 
+      <!-- Domanda: chi risponde manifesta interesse per la masterclass -->
+      <div class="mf-domanda" id="domanda">
+        <h2>E se il controllo che avrai sui regali di Natale lo avessi tutto l’anno sulle tue spese?</h2>
+        <p>Per l’inizio del 2027 stiamo preparando qualcosa di nuovo: un contenuto gratuito in cui costruiamo insieme, passo dopo passo, <strong>un piano d’azione per un 2027 di serenità economica.</strong></p>
+        <div id="mf-scelta">
+          <h3 id="mf-titolo-domanda">Ci aiuti a capire con un click cosa vorresti ottenere nel 2027?</h3>
+          <div class="mf-risposte" role="group" aria-labelledby="mf-titolo-domanda">
+            <button type="button" data-risposta="controllo" aria-pressed="false">Maggiore controllo su entrate e spese</button>
+            <button type="button" data-risposta="risparmiare" aria-pressed="false">Risparmiare di più</button>
+            <button type="button" data-risposta="progetti" aria-pressed="false">Realizzare progetti (viaggi, auto, casa)</button>
+            <button type="button" data-risposta="niente-ansia" aria-pressed="false">Niente più ansia per i soldi</button>
+          </div>
+          <!-- Compare solo se non conosciamo già l'email -->
+          <form class="mf-email" id="mf-email" hidden>
+            <label for="mf-email-campo">A quale email ti scriviamo?</label>
+            <input id="mf-email-campo" type="email" required autocomplete="email" placeholder="La Tua Migliore Email">
+            <label class="mf-consenso">
+              <input type="checkbox" required>
+              <span>Ho letto e accetto la normativa sulla <a href="https://www.iubenda.com/privacy-policy/77626781" target="_blank" rel="noopener">Privacy Policy</a> per ricevere il nuovo contenuto e altri contenuti, anche in collaborazione con partner selezionati.</span>
+            </label>
+            <button type="submit">AVVISATEMI</button>
+          </form>
+          <p class="mf-errore" id="mf-errore" role="alert" hidden>Qualcosa non ha funzionato. Riprova tra poco.</p>
+          <p class="mf-invito">Clicca la risposta: tra poche settimane riceverai tutti i dettagli sul nuovo contenuto.</p>
+          <p class="mf-nota"><a href="https://www.iubenda.com/privacy-policy/77626781" target="_blank" rel="noopener">Privacy Policy</a></p>
+        </div>
+        <div class="mf-fatto" id="mf-fatto" role="status" tabindex="-1" hidden>
+          <h3>Segnato, grazie!</h3>
+          <p>Tra poche settimane riceverai tutti i dettagli sul nuovo contenuto.</p>
+        </div>
+      </div>
+
       <div class="mf-card">
-        <div class="mf-card-title">Non trovi la mail?</div>
+        <div class="mf-card-title">Non trovi la mail con il Traccia Regali?</div>
         <ul class="mf-steps">
           <li>
             <span class="mf-step-num">1</span>
@@ -295,13 +367,6 @@
         </ul>
       </div>
 
-      <div class="mf-ig-cta">
-        <div class="mf-ig-icon"><img src="foto-dora-davide.png" alt="Dora e Davide"></div>
-        <div class="mf-ig-text">
-          <p>Continua a seguirci su Instagram. Trovi tanti contenuti pratici su come gestire i soldi nella vita di tutti i giorni.</p>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -311,6 +376,73 @@
       Partita IVA: 13069380015 &mdash; Via Cardinale Maurilio Fossati 20, 10141 Torino (TO)
     </p>
   </footer>
+
+  <script>
+    (function () {
+      // Codice del form MailerLite "Interesse masterclass 2027" (quello dopo "forms/")
+      // e nome del campo che contiene la risposta
+      var FORM_INTERESSE = '205648101106517307';
+      var CAMPO_RISPOSTA = 'risposta_masterclass';
+
+      var anteprima = location.protocol === 'file:' || location.hostname === 'localhost';
+      var domanda = document.getElementById('domanda');
+
+      var bottoni = [].slice.call(document.querySelectorAll('.mf-risposte button'));
+      var moduloEmail = document.getElementById('mf-email');
+      var campoEmail = document.getElementById('mf-email-campo');
+      var errore = document.getElementById('mf-errore');
+      var fatto = document.getElementById('mf-fatto');
+      var risposta = '', email = '', inCorso = false;
+      try { email = sessionStorage.getItem('mfEmail') || ''; } catch (e) {}
+
+      function blocca(si) {
+        inCorso = si;
+        bottoni.forEach(function (b) { b.disabled = si; });
+        moduloEmail.querySelector('button').disabled = si;
+      }
+
+      function invia() {
+        if (inCorso) return;
+        blocca(true);
+        errore.hidden = true;
+        var dati = new FormData();
+        dati.append('fields[email]', email);
+        dati.append('fields[' + CAMPO_RISPOSTA + ']', risposta);
+        dati.append('ml-submit', '1');
+        dati.append('anticsrf', 'true');
+        var richiesta = !anteprima
+          ? fetch('https://assets.mailerlite.com/jsonp/944524/forms/' + FORM_INTERESSE + '/subscribe', { method: 'POST', body: dati })
+              .then(function (r) { return r.json(); })
+          : Promise.resolve({ success: true }); // solo in anteprima: non parte nessun dato
+        richiesta.then(function (r) {
+          if (!r.success) throw new Error('MailerLite');
+          document.getElementById('mf-scelta').hidden = true;
+          fatto.hidden = false;
+          fatto.focus();
+          try { sessionStorage.removeItem('mfEmail'); } catch (e) {}
+        }).catch(function () {
+          errore.hidden = false;
+          blocca(false);
+        });
+      }
+
+      bottoni.forEach(function (b) {
+        b.addEventListener('click', function () {
+          risposta = b.getAttribute('data-risposta');
+          bottoni.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          if (email) { invia(); return; }
+          moduloEmail.hidden = false;
+          campoEmail.focus();
+        });
+      });
+
+      moduloEmail.addEventListener('submit', function (e) {
+        e.preventDefault();
+        email = campoEmail.value.trim();
+        if (email) invia();
+      });
+    })();
+  </script>
 
 </body>
 </html>
