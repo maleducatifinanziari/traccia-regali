@@ -866,5 +866,56 @@
     fetch("https://assets.mailerlite.com/jsonp/944524/forms/171851588144465849/takel")
   </script>
 
+  <!-- FONTE ISCRIZIONE
+       Legge da dove arriva la persona e lo invia a MailerLite nel campo "fonte".
+       Ordine: ?fonte=... nel link, altrimenti utm_source + utm_campaign.
+       Il dato resta salvato nel browser per 30 giorni, così vale anche se la persona torna dopo.
+       Richiede in MailerLite un campo personalizzato chiamato "fonte". -->
+  <script>
+  (function () {
+    var MEMORIA = 'mf_fonte';
+    var TRENTA_GIORNI = 30 * 24 * 60 * 60 * 1000;
+    var p = new URLSearchParams(window.location.search);
+
+    // Calcola la fonte dal link della pagina
+    var fonte = p.get('fonte');
+    if (!fonte && p.get('utm_source')) {
+      fonte = p.get('utm_source') + (p.get('utm_campaign') ? '_' + p.get('utm_campaign') : '');
+    }
+
+    // Se c'è la salva, altrimenti usa quella salvata in una visita precedente
+    try {
+      if (fonte) {
+        localStorage.setItem(MEMORIA, JSON.stringify({ valore: fonte, quando: Date.now() }));
+      } else {
+        var s = JSON.parse(localStorage.getItem(MEMORIA) || 'null');
+        if (s && Date.now() - s.quando < TRENTA_GIORNI) fonte = s.valore;
+      }
+    } catch (e) {}
+
+    if (!fonte) return; // nessuna fonte: non tocchiamo niente
+    fonte = String(fonte).slice(0, 100);
+
+    // Aggiunge il campo nascosto a tutti i moduli MailerLite della pagina
+    function aggiungi() {
+      document.querySelectorAll('form.ml-block-form').forEach(function (form) {
+        var campo = form.querySelector('input[name="fields[fonte]"]');
+        if (!campo) {
+          campo = document.createElement('input');
+          campo.type = 'hidden';
+          campo.name = 'fields[fonte]';
+          form.appendChild(campo);
+        }
+        campo.value = fonte;
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aggiungi);
+    } else {
+      aggiungi();
+    }
+  })();
+  </script>
+
 </body>
 </html>
